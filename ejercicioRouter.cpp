@@ -20,6 +20,27 @@ struct Enlace{
     Enlace * link;
 };
 
+void contar(Router* r){
+    Router* aux = r;
+    int contador = 0;
+    while(aux-> link != NULL){
+        while(aux->lista_r != NULL){
+            Enlace*aux_enlace = aux ->lista_r;
+            if(aux_enlace != NULL){
+                if(aux_enlace ->tipo == "fibra"){
+                    if(aux_enlace ->estado == "Down"){
+                       contador++;
+                       cout << aux_enlace -> destino ->id<< endl;
+                    }
+                }
+            }
+            
+            aux_enlace = aux_enlace -> link;
+        }
+        aux = aux -> link;
+    }
+    cout << "Cant: " << contador;
+}
 
 
 int main() {
