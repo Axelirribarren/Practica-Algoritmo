@@ -20,12 +20,12 @@ struct Enlace{
     Enlace * link;
 };
 
-void contar(Router* r){
+int contarEnlaces(Router* r){
     Router* aux = r;
     int contador = 0;
-    while(aux-> link != NULL){
-        while(aux->lista_r != NULL){
-            Enlace*aux_enlace = aux ->lista_r;
+    while(aux != NULL){
+        Enlace*aux_enlace = aux ->lista_r;
+        while(aux_enlace != NULL){
             if(aux_enlace != NULL){
                 if(aux_enlace ->tipo == "fibra"){
                     if(aux_enlace ->estado == "Down"){
@@ -39,7 +39,8 @@ void contar(Router* r){
         }
         aux = aux -> link;
     }
-    cout << "Cant: " << contador;
+    
+    return contador;
 }
 
 
