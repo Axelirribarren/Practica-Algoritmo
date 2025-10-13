@@ -6,6 +6,8 @@ Ejercicio 1.
 Ejercicio 6.
 Ejercicio 8.
 Ejercicio 9.
+Ejercicio 17.
+
 */
 struct NodoGrafo{
     int id;
@@ -22,11 +24,47 @@ int main() {
     
     return 0;
 }
+//ACT 11
+void maximal(NodoGrafo*nodo){
+    NodoGrafo*aux = nodo;
+    while(aux -> lista_n == NULL){
+        cout << "NODO: " << aux -> id;
+        aux = aux -> link;
+    }
+}
 
+//ACT 17
+bool poseeLoops(NodoGrafo * nodo){
+    if(nodo == NULL){
+        return false;
+    }
+    NodoArco*aux_arco = nodo->lista_n;
+    while(aux_arco != NULL){
+        if(aux_arco -> destino == nodo){
+            return true;
+        }
+        aux_arco = aux_arco -> link;
+    }  
+    return false;
+}
 //ACT 9
 void conjuntoIzquierdo(NodoGrafo*nodo, int id_buscado){
     NodoGrafo*aux_nodo = nodo;
-    
+    cout << "conjunto Izq del nodo: " << id_buscado << "es: {";
+    while(aux_nodo != NULL){
+        
+        NodoArco*aux_arco = aux_nodo -> lista_n;
+        while(aux_arco != NULL){
+            if(aux_arco -> destino ->id == id_buscado){
+                cout << aux_arco ->id << " -> ";
+                
+            }
+            aux_arco = aux_arco -> link;
+            
+        }
+        aux_nodo = aux_nodo -> link;
+    }
+    cout << "}" << endl;
 }
 //ACT 8
 void conjuntoDerecho(NodoGrafo*nodo, int id_buscado){
