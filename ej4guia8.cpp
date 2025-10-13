@@ -16,6 +16,7 @@ int main() {
     cin >> nodo;
     for(int i = 0; i < 6; i++){
         if(A[nodo][i] == 1){
+            cout << "NODO -> " << i;
             contador++;
         }
     }
