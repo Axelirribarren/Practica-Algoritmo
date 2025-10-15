@@ -24,15 +24,73 @@ int main() {
     
     return 0;
 }
+
+void eliminarArco(NodoGrafo*nodo, int id_nodo_origen, int id_nodo_destino){
+    NodoGrafo*origen = nodo;
+
+    while(origen != NULL && origen ->id != id_nodo_origen){
+        origen = origen -> link;    
+    }
+    if(origen == NULL){
+        cout << "ERROR NO EXISTE";
+        return;
+    }
+
+    NodoArco * actual = origen ->lista_n;
+    NodoArco* anterior = NULL;
+    while (actual != NULL && actual ->destino -> id == id_nodo_destino)
+    {
+        anterior = actual;
+        actual = actual -> link;
+    }
+    if(actual == NULL){
+        cout << "ERROR: ARCO NO EXISTE";
+        return;
+    }
+    if(anterior == NULL){
+        origen->lista_n = actual->link;
+    }
+    else{
+        anterior ->link = actual->link;
+    }
+    delete actual;
+
+
+}
+
+//ACT 12
+void minimal(NodoGrafo*nodo){
+    NodoGrafo * aux = nodo;
+    while(aux != NULL){
+        bool tiene_arco_entrante = false;
+        NodoGrafo * verificador = nodo;
+        while(verificador != NULL){
+            NodoArco*aux_arco = nodo -> lista_n;
+            while(aux_arco != NULL){
+                if(aux_arco ->destino == nodo){
+                    tiene_arco_entrante = true;
+                    break;
+                }
+                aux_arco = aux_arco ->link;
+            }
+        }
+        if(tiene_arco_entrante){
+            break;
+        }
+        
+        verificador = verificador -> link;
+    }
+}
 //ACT 11
 void maximal(NodoGrafo*nodo){
     NodoGrafo*aux = nodo;
-    while(aux -> lista_n == NULL){
-        cout << "NODO: " << aux -> id;
+    while(aux != NULL){
+        if(aux -> lista_n == NULL){
+            cout << "NODO: " << aux -> id;
+        }
         aux = aux -> link;
     }
 }
-
 //ACT 17
 bool poseeLoops(NodoGrafo * nodo){
     if(nodo == NULL){
