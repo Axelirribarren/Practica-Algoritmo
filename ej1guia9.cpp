@@ -7,7 +7,7 @@ Ejercicio 6.
 Ejercicio 8.
 Ejercicio 9.
 Ejercicio 17.
-
+Ejercicio 2.
 */
 struct NodoGrafo{
     int id;
@@ -24,37 +24,39 @@ int main() {
     
     return 0;
 }
-
+//ACT 2
 void eliminarArco(NodoGrafo*nodo, int id_nodo_origen, int id_nodo_destino){
-    NodoGrafo*origen = nodo;
+    NodoGrafo* origen = nodo;
 
     while(origen != NULL && origen ->id != id_nodo_origen){
-        origen = origen -> link;    
+        origen = origen ->link;
     }
     if(origen == NULL){
-        cout << "ERROR NO EXISTE";
+        cout << "ERROR: NODO NO ENCONTRADO";
         return;
     }
 
-    NodoArco * actual = origen ->lista_n;
-    NodoArco* anterior = NULL;
-    while (actual != NULL && actual ->destino -> id == id_nodo_destino)
-    {
+    NodoArco*actual = origen ->lista_n;
+    NodoArco *anterior = NULL;
+    while(actual != NULL && actual->destino->id != id_nodo_destino){
         anterior = actual;
-        actual = actual -> link;
+        actual = actual ->link;
     }
     if(actual == NULL){
-        cout << "ERROR: ARCO NO EXISTE";
+        cout << "ARCO NO ENCONTRADO";
         return;
+    }else{
+        anterior ->link = actual -> link;
     }
+
     if(anterior == NULL){
-        origen->lista_n = actual->link;
+        origen -> lista_n = actual ->link;
     }
     else{
-        anterior ->link = actual->link;
+        anterior ->link = actual;
     }
     delete actual;
-
+    
 
 }
 
